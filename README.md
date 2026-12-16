@@ -1,5 +1,28 @@
 # Document-Based Question Answering System Using Fine-Tuned RoBERTa
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/sruthipullappagari25-svg/Question_Answering_Milestone3?quickstart=1)
+
+## Quick Start: Run in GitHub Codespaces
+
+Click the **Open in GitHub Codespaces** button above, then click **Create codespace**. No installation is needed on your computer.
+
+When the Codespace opens, it will automatically:
+
+1. Install Python, PyTorch (CPU) and the other requirements.
+2. Download the trained model (`model.safetensors`) from the latest GitHub Release of this repository. If no release has the file yet, it uses the public `deepset/roberta-base-squad2` model instead, so the app still runs (answers then come from that model, not this project's fine-tuned weights).
+3. Run `python app.py` in the terminal.
+4. Open the question-answering web page in a new browser tab.
+
+The first start takes a few minutes while packages and the model are downloaded. Later starts are much faster.
+
+If the web page does not open by itself (for example, because your browser blocked the pop-up), open the **PORTS** tab at the bottom of the Codespace and click the globe icon next to port **5000**.
+
+To start the app again manually, run this in the Codespace terminal:
+
+```bash
+bash .devcontainer/start.sh
+```
+
 ## 1. Project Overview
 
 This project focuses on developing a Document-Based Question Answering (QA) System using a fine-tuned RoBERTa model. The main purpose is to allow users to enter a document or passage, ask a question about its content, and receive an answer extracted from the provided text.
@@ -131,6 +154,12 @@ Question_Answering_Milestone3/
 ├── README.md
 ├── .gitignore
 │
+├── .devcontainer/
+│   ├── devcontainer.json
+│   ├── setup.sh
+│   ├── get_model.sh
+│   └── start.sh
+│
 ├── templates/
 │   └── index.html
 │
@@ -204,6 +233,18 @@ deployment/
 Make sure that the files are placed in the correct directory. The application expects to find the trained model at this location.
 
 The model is loaded locally by the application. No model-hosting account or access token is required to run the application when the files are present.
+
+### Model file for GitHub Codespaces
+
+`config.json`, `meta.json`, `tokenizer.json` and `tokenizer_config.json` are already in the repository. Only `model.safetensors` is kept outside it.
+
+For Codespaces, `model.safetensors` is attached to a GitHub Release of this repository. The Codespace downloads it automatically from:
+
+```text
+https://github.com/sruthipullappagari25-svg/Question_Answering_Milestone3/releases/latest/download/model.safetensors
+```
+
+To run locally, you can download the same file from that link and place it in `deployment/model/`.
 
 ## 13. Running the Application
 
