@@ -20,6 +20,7 @@ model.to(device)
 model.eval()
 
 
+
 def answer_question(question, context):
     if not question.strip() or not context.strip():
         return "Please enter both a question and context."
@@ -108,3 +109,4 @@ def answer_question(question, context):
 
 if __name__ == "__main__":
     print("Question Answering model is ready.")
+

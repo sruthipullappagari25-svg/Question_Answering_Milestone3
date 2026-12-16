@@ -1,7 +1,6 @@
+.env
 venv/
 __pycache__/
 *.pyc
-.env
-.pytest_cache/
-pip-temp/
-deployment/model/model.safetensors
+*.safetensors
+*.backup

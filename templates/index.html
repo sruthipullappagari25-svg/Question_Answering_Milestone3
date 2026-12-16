@@ -1,78 +1,408 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Question Answering System</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f4f8;
-            margin: 0;
-            padding: 40px 15px;
-        }
-        .container {
-            max-width: 800px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
-        }
-        h1 { text-align: center; color: #263b5e; }
-        label { display: block; margin-top: 20px; font-weight: bold; }
-        textarea {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px;
-            margin-top: 8px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-        button {
-            margin-top: 20px;
-            padding: 12px 25px;
-            background: #2457a7;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        button:hover { background: #173d78; }
-        .answer {
-            margin-top: 25px;
-            padding: 18px;
-            background: #eef5ff;
-            border-left: 5px solid #2457a7;
-            border-radius: 6px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neural Studio | AI Question Answering</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #111310;
+    --panel: #1b1e19;
+    --line: #343a30;
+    --lime: #c7f36b;
+    --white: #f3f4ed;
+    --muted: #a0a697;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 76px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 19px;
+}
+
+.logo {
+    background: var(--lime);
+    color: #111;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.nav-right {
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--lime);
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+.hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 65px 25px 45px;
+}
+
+.eyebrow {
+    color: var(--lime);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 72px);
+    line-height: 1.04;
+    letter-spacing: -3px;
+    max-width: 800px;
+}
+
+.hero h1 span {
+    color: var(--lime);
+}
+
+.hero p {
+    margin-top: 20px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 600px;
+    font-size: 15px;
+}
+
+.workspace {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 25px 60px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.card-title {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.number {
+    color: var(--lime);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+}
+
+label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--lime);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 100%;
+    background: #111310;
+    color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: border 0.2s;
+}
+
+textarea:focus {
+    border-color: var(--lime);
+}
+
+textarea::placeholder {
+    color: #72796c;
+}
+
+.context {
+    min-height: 210px;
+}
+
+.question {
+    min-height: 95px;
+}
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 16px;
+    background: var(--lime);
+    color: #111310;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #d8ff91;
+    transform: translateY(-2px);
+}
+
+.answer-card {
+    background: #20251c;
+    border: 1px solid #46513a;
+    border-radius: 12px;
+    padding: 23px;
+    margin-top: 25px;
+}
+
+.answer-heading {
+    color: var(--lime);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.answer-card p {
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.empty-state {
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    color: var(--lime);
+    font-size: 28px;
+    margin-bottom: 22px;
+}
+
+.empty-state h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    max-width: 260px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.info {
+    border-top: 1px solid var(--line);
+    margin-top: 25px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+}
+
+.footer {
+    border-top: 1px solid var(--line);
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+}
+
+@media(max-width: 800px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+}
+
+@media(max-width: 500px) {
+    .nav-right {
+        display: none;
+    }
+    .card {
+        padding: 20px;
+    }
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>Question Answering System</h1>
-        <p>Enter a passage and ask a question about its content.</p>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="logo">N</div>
+        NEURAL STUDIO
+    </div>
+    <div class="nav-right">
+        <span class="dot"></span> AI SYSTEM ONLINE
+    </div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">01 / INTELLIGENT DOCUMENT ANALYSIS</div>
+    <h1>Knowledge is everywhere.<br>
+        <span>Find your answer.</span>
+    </h1>
+    <p>
+        An intelligent question answering workspace powered by
+        a fine-tuned RoBERTa language model. Provide your document,
+        ask a question and discover the relevant information.
+    </p>
+</section>
+
+<main class="workspace">
+
+    <section class="card">
+        <div class="card-top">
+            <h2 class="card-title">Input Workspace</h2>
+            <span class="number">01 — INPUT</span>
+        </div>
 
         <form method="POST">
-            <label for="context">Context / Document</label>
-            <textarea id="context" name="context" rows="9"
-                placeholder="Paste your document here..." required>{{ context or '' }}</textarea>
+            <label for="context">DOCUMENT / CONTEXT</label>
+            <textarea
+                class="context"
+                id="context"
+                name="context"
+                placeholder="Paste your document or passage here..."
+                required>{{ context or '' }}</textarea>
 
-            <label for="question">Your Question</label>
-            <textarea id="question" name="question" rows="3"
-                placeholder="Enter your question..." required>{{ question or '' }}</textarea>
+            <br><br>
 
-            <button type="submit">Get Answer</button>
+            <label for="question">YOUR QUESTION</label>
+            <textarea
+                class="question"
+                id="question"
+                name="question"
+                placeholder="What would you like to know?"
+                required>{{ question or '' }}</textarea>
+
+            <button type="submit">Analyse & Find Answer ↗</button>
         </form>
 
+        <div class="info">
+            <span>MODEL: ROBERTA-BASE</span>
+            <span>MODE: QUESTION ANSWERING</span>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-top">
+            <h2 class="card-title">Intelligence Output</h2>
+            <span class="number">02 — RESULT</span>
+        </div>
+
         {% if answer %}
-        <div class="answer">
-            <h3>Predicted Answer</h3>
+        <div class="answer-card">
+            <div class="answer-heading">✦ GENERATED RESPONSE</div>
             <p>{{ answer }}</p>
+
+            {% if prediction_time is not none %}
+            <div class="info">
+                <span>CPU PREDICTION TIME</span>
+                <span>{{ "%.3f"|format(prediction_time) }} seconds</span>
+            </div>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">✳</div>
+            <h3>Waiting for input</h3>
+            <p>
+                Your answer will appear here after you submit
+                a document and a question.
+            </p>
         </div>
         {% endif %}
-    </div>
+
+        <div class="info">
+            <span>ENGINE: NLP</span>
+            <span>STATUS: READY</span>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <span>NEURAL STUDIO © 2026</span>
+    <span>POWERED BY ROBERTA & FLASK</span>
+</footer>
+
 </body>
 </html>
+
