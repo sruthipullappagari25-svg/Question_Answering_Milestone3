@@ -1,0 +1,32 @@
+{
+  "name": "Question Answering (RoBERTa + Flask)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb"
+  },
+
+  // Runs once when the Codespace is created: installs packages and downloads the model.
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  // Runs every time you open the Codespace: starts the Flask app in the terminal.
+  "postAttachCommand": "bash .devcontainer/start.sh",
+
+  // Opens the web page automatically once the app is listening on port 5000.
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": {
+      "label": "Question Answering App",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}
