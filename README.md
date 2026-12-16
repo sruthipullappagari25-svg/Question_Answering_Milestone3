@@ -9,7 +9,7 @@ Click the **Open in GitHub Codespaces** button above, then click **Create codesp
 When the Codespace opens, it will automatically:
 
 1. Install Python, PyTorch (CPU) and the other requirements.
-2. Download the trained model (`model.safetensors`) from the latest GitHub Release of this repository.
+2. Download the trained model (`model.safetensors`) from the latest GitHub Release of this repository. If no release has the file yet, it uses the public `deepset/roberta-base-squad2` model instead, so the app still runs (answers then come from that model, not this project's fine-tuned weights).
 3. Run `python app.py` in the terminal.
 4. Open the question-answering web page in a new browser tab.
 
