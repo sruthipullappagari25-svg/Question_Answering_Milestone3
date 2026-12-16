@@ -1,146 +1,70 @@
-# Document-Based Question Answering System Using RoBERTa
+# Document-Based Question Answering System Using Fine-Tuned RoBERTa
 
 ## 1. Project Overview
 
-This project develops a deep learning-based Question Answering System that allows users to enter a document or passage and ask questions about its content.
+This project develops a document-based Question Answering (QA) system using a fine-tuned RoBERTa language model. The system allows users to provide a document or passage, enter a question, and receive an answer based on the information available in the supplied text.
 
-The system uses a fine-tuned RoBERTa-base transformer model trained on the SQuAD 2.0 dataset. It extracts relevant answers from the supplied text through a Flask web application.
+The application is developed using Python, PyTorch, Hugging Face Transformers and Flask. A simple web interface allows users to interact with the trained model.
 
-The main aim is to make finding information in documents easier and faster.
+The main aim is to make information retrieval from documents easier and faster without requiring users to read the entire document manually.
 
-## 2. Technologies Used
+## 2. Project Objectives
 
-- Python
-- PyTorch
-- Hugging Face Transformers
-- RoBERTa-base
-- SQuAD 2.0 dataset
-- Flask
-- HTML and CSS
-- Google Colab
-- GitHub
+- Develop an extractive Question Answering system using RoBERTa.
+- Fine-tune a pre-trained language model using the SQuAD 2.0 dataset.
+- Handle long documents using a sliding-window approach.
+- Identify relevant answers from user-provided context.
+- Develop a user-friendly Flask web application.
+- Measure CPU prediction time during answer generation.
+- Evaluate the model using Exact Match (EM) and F1-score.
 
-## 3. Project Structure
+## 3. Technologies Used
 
-```text
-Question_Answering_Project/
-│
-├── app.py
-├── inference.py
-├── requirements.txt
-├── .gitignore
-│
-├── deployment/
-│   └── model/
-│       ├── config.json
-│       ├── meta.json
-│       ├── tokenizer.json
-│       ├── tokenizer_config.json
-│       └── model.safetensors
-│
-└── templates/
-    └── index.html
-```
-
-**Note:** The large `model.safetensors` file is not included in this GitHub repository. It must be obtained separately and placed inside `deployment/model/` before running the application.
-
-## 4. Model Information
-
-- Base model: RoBERTa-base
-- Dataset: SQuAD 2.0
-- Maximum sequence length: 384 tokens
-- Sliding-window stride: 128 tokens
-- Training epochs: 2
-- Learning rate: 0.00002
-
-The model achieved 67.65% Exact Match and 76.16% F1 on the recorded validation evaluation.
-
-## 5. Application Features
-
-- Accepts a document or text passage.
-- Allows users to enter questions.
-- Extracts answers from the supplied context.
-- Supports longer documents using overlapping text windows.
-- Displays predicted answers through a Flask web interface.
-
-## 6. Installation and Running Instructions
-
-### Step 1: Clone the repository
-
-```bash
-git clone https://github.com/sruthipullappagari25-svg/Question_Answering_Milestone3.git
-```
-
-### Step 2: Open the project folder
-
-```bash
-cd Question_Answering_Milestone3
-```
-
-### Step 3: Create a virtual environment (if needed)
-
-```bash
-python -m venv venv
-```
-
-### Step 4: Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 5: Add the model files
-
-Place the exported model files, including `model.safetensors`, inside:
-
-```text
-deployment/model/
-```
-
-### Step 6: Run the Flask application
-
-```bash
-python app.py
-```
-
-### Step 7: Open the application
-
-Visit the following address in your browser:
-
-```text
-http://127.0.0.1:5000
-```
-
-## 7. Testing
-
-The application was tested locally using three additional examples that were not taken from the SQuAD 2.0 dataset.
-
-| Test | Predicted answer |
+| Technology | Purpose |
 |---|---|
-| University example | 2022 |
-| Environment example | Five |
-| Technology example | Every 10 minutes |
+| Python | Main programming language |
+| PyTorch | Deep learning framework |
+| RoBERTa-base | Pre-trained language model |
+| Hugging Face Transformers | Model training and inference |
+| SQuAD 2.0 | Question answering dataset |
+| Flask | Web application framework |
+| HTML and CSS | Front-end interface |
+| PowerShell | Local project execution |
+| Git and GitHub | Version control and project storage |
 
-All three answers matched the relevant information in their passages.
+## 4. Dataset
 
-Additional testing, including notebook/application parity, invalid-input handling and laptop CPU prediction time, remains to be completed.
+The project uses the SQuAD 2.0 dataset.
 
-## 8. Limitations and Future Improvements
+Dataset: https://huggingface.co/datasets/rajpurkar/squad_v2
 
-- Improve answer confidence reporting.
-- Complete notebook and application parity testing.
-- Test invalid and empty inputs.
-- Measure prediction time on the laptop CPU.
-- Host the model weights separately from GitHub.
-- Deploy the application online for public access.
+SQuAD 2.0 contains questions, context passages and answer information. It also includes questions that cannot be answered from the supplied context.
 
-## 9. Conclusion
+The dataset was used to fine-tune the RoBERTa model for extractive question answering.
 
-This project demonstrates how a fine-tuned transformer model can be integrated into a practical web application. It combines deep learning, natural language processing and Flask to provide a document-based question answering system.
+## 5. Model Architecture
 
-## 10. References
+The system uses the fine-tuned RoBERTa-base model.
 
-- SQuAD 2.0 Dataset: https://huggingface.co/datasets/rajpurkar/squad_v2
-- RoBERTa-base: https://huggingface.co/roberta-base
+The model processes the question and document context together and predicts the most relevant answer span.
 
+For longer documents, a sliding-window approach is used to process different sections of the context.
 
+The application also uses a threshold to handle questions where no suitable answer is found.
+
+## 6. Model Evaluation Results
+
+The following results were obtained during model evaluation:
+
+| Evaluation Metric | Result |
+|---|---:|
+| Exact Match (EM) | 72.7% |
+| F1-score | 76.1% |
+
+These results represent the held-out evaluation using the selected threshold.
+
+### Long Document Experiment
+
+| Approach | Exact Match | F1-score |
+|---|---:|---:|
+| First-window only | 5.6% | 
