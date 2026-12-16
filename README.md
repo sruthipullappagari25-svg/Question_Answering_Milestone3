@@ -142,6 +142,5 @@ This project demonstrates how a fine-tuned transformer model can be integrated i
 
 - SQuAD 2.0 Dataset: https://huggingface.co/datasets/rajpurkar/squad_v2
 - RoBERTa-base: https://huggingface.co/roberta-base
-- Hugging Face Transformers: https://huggingface.co/docs/transformers
-- Flask Documentation: https://flask.palletsprojects.com/
+
 
