@@ -1,0 +1,1 @@
+{"threshold": -0.019737358668335148, "step": 2844, "cfg": {"max_len": 384, "stride": 128, "bs": 16, "wd": 0.01, "warmup": 0.1, "evals_per_epoch": 2, "name": "roberta_lr2e-5", "model": "roberta-base", "lr": 2e-05, "epochs": 2}}

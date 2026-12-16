@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Answering System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 40px 15px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        h1 { text-align: center; color: #263b5e; }
+        label { display: block; margin-top: 20px; font-weight: bold; }
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #2457a7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background: #173d78; }
+        .answer {
+            margin-top: 25px;
+            padding: 18px;
+            background: #eef5ff;
+            border-left: 5px solid #2457a7;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question Answering System</h1>
+        <p>Enter a passage and ask a question about its content.</p>
+
+        <form method="POST">
+            <label for="context">Context / Document</label>
+            <textarea id="context" name="context" rows="9"
+                placeholder="Paste your document here..." required>{{ context or '' }}</textarea>
+
+            <label for="question">Your Question</label>
+            <textarea id="question" name="question" rows="3"
+                placeholder="Enter your question..." required>{{ question or '' }}</textarea>
+
+            <button type="submit">Get Answer</button>
+        </form>
+
+        {% if answer %}
+        <div class="answer">
+            <h3>Predicted Answer</h3>
+            <p>{{ answer }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
