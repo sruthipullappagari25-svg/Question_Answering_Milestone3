@@ -91,23 +91,31 @@ intentionally excluded from the GitHub repository. The model files must
 be supplied separately and placed in deployment/model/ before running
 the application.
 9. Installation and Local Setup
+
 Step 1: Clone the repository
 git clone https://github.com/sruthipullappagari25-svg/Question_Answering_Milestone3.git
+
 Step 2: Open the project directory
 cd Question_Answering_Milestone3
+
 Step 3: Create a virtual environment
 python -m venv venv
+
 Step 4: Activate the virtual environment
 .\venv\Scripts\Activate.ps1
+
 Step 5: Install dependencies
 pip install -r requirements.txt
+
 Step 6: Add the trained model files
 Place the five required model files in:
 deployment/model/
 Check that the folder contains config.json, meta.json,
 model.safetensors, tokenizer.json and tokenizer_config.json.
+
 Step 7: Run the application
 python app.py
+
 Step 8: Open the application
 Open this address in your browser:
 
@@ -115,6 +123,7 @@ http://127.0.0.1:5000
 
 The Flask application will be available locally while the server process
 is running.
+
 10. CPU Prediction Timing
 The Flask route measures the duration of the answer_question()
 function using Python's time.perf_counter(). The elapsed time is
